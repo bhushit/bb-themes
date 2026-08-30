@@ -1,0 +1,80 @@
+/* Meridian Streaks — bb app theme
+ * Identical palette to Meridian, plus a very subtle diagonal streak texture on
+ * the base surface so this variant is visually distinguishable at a glance.
+ * The streak color derives from --ink, so it auto-adapts to light and dark.
+ * The @import MUST be the first statement in the file.
+ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root, .light {
+  /* Anchors */
+  --canvas: #F7FAFD;        /* faint day-sky surface */
+  --ink: #1B3158;           /* Protocol Navy */
+
+  /* Accent — Validator Blue */
+  --primary: #2F578C;       /* Validator Blue */
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary text tiers — derive from anchors so contrast tracks the theme */
+  --muted-foreground: color-mix(in oklch, var(--ink) 70%, var(--canvas));
+  --subtle-foreground: color-mix(in oklch, var(--ink) 58%, var(--canvas));
+  --readback-foreground: color-mix(in oklch, var(--ink) 64%, var(--canvas));
+
+  /* Semantic / status */
+  --destructive: #B84B59;   /* dusk-gradient red */
+  --destructive-foreground: #FFFFFF;
+  --destructive-text: #9A2F3B;
+  --warning: #E9A13F;       /* Blockstream Gold */
+  --warning-text: #8A5A15;
+  --attention: #E9A13F;
+  --success: #4F8A5B;       /* sage-horizon green */
+  --diff-added: #4F8A5B;
+  --diff-removed: #B84B59;
+  --pr-merged: #664C88;     /* Quantum Plum */
+  --file-accent: #2F578C;   /* Validator Blue */
+
+  /* Fonts — the Meridian type system (loaded via the @import above) */
+  --font-sans: "DM Sans", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", "SF Mono", Menlo, ui-monospace, monospace;
+}
+
+.dark {
+  /* Anchors */
+  --canvas: #14213D;        /* deep Protocol Navy */
+  --ink: #D5E0E7;           /* Static Ether */
+
+  /* Accent — Sky Sync pops on the navy field */
+  --primary: #ACC6E9;       /* Sky Sync */
+  --primary-foreground: #14213D;
+
+  /* Semantic / status — lifted variants for dark surfaces */
+  --destructive: #C0827A;   /* Miner Clay */
+  --destructive-foreground: #14213D;
+  --destructive-text: #E0A59D;
+  --warning: #FFCC6F;       /* Token Sand */
+  --warning-text: #FFCC6F;
+  --attention: #FFCC6F;
+  --success: #8FB58A;
+  --diff-added: #8FB58A;
+  --diff-removed: #D69289;
+  --pr-merged: #B49BD6;
+  --file-accent: #ACC6E9;   /* Sky Sync */
+}
+
+/* --- Decorative blobs -------------------------------------------------------
+ * A handful of soft, darker-blue round shapes on the base surface — enough to
+ * make this variant recognizable at a glance without fighting the content. They
+ * paint on `body` (which sits behind bb's opaque panels), so they show through
+ * open areas: the thread background, empty states, and gutters. Fixed
+ * attachment keeps them anchored to the viewport while content scrolls.
+ * Tune alpha (the `NN%` before `transparent`) up/down for more/less presence.
+ */
+body {
+  background-image:
+    radial-gradient(circle at 12% 16%, color-mix(in oklch, var(--primary) 32%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 87% 22%, color-mix(in oklch, var(--primary) 24%, transparent) 0, transparent 36%),
+    radial-gradient(circle at 78% 82%, color-mix(in oklch, var(--primary) 28%, transparent) 0, transparent 42%),
+    radial-gradient(circle at 26% 90%, color-mix(in oklch, var(--primary) 20%, transparent) 0, transparent 32%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
